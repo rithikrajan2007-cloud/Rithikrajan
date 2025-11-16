@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Topic Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 300px;
+    }
+    button {
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Random Topic Generator</h2>
+
+  <input id="category" placeholder="Enter category (e.g., science)">
+  <input id="difficulty" placeholder="Enter difficulty (easy/medium/hard)">
+  <button onclick="generateTopic()">Generate Topic</button>
+
+  <p id="result"></p>
+
+  <script>
+    const topics = [
+      { text: "Explain gravity", category: "science", difficulty: "easy" },
+      { text: "Discuss black holes", category: "science", difficulty: "hard" },
+      { text: "History of the Roman Empire", category: "history", difficulty: "medium" },
+      { text: "Causes of World War II", category: "history", difficulty: "hard" }
+    ];
+
+    function generateTopic() {
+      const category = document.getElementById("category").value.toLowerCase();
+      const difficulty = document.getElementById("difficulty").value.toLowerCase();
+
+      let filtered = topics;
+
+      if (category) filtered = filtered.filter(t => t.category === category);
+      if (difficulty) filtered = filtered.filter(t => t.difficulty === difficulty);
+
+      if (filtered.length === 0) {
+        document.getElementById("result").innerText = "No matching topics found.";
+        return;
+      }
+
+      const randomTopic = filtered[Math.floor(Math.random() * filtered.length)];
+      document.getElementById("result").innerText = randomTopic.text;
+    }
+  </script>
+</body>
+</html>
